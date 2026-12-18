@@ -18,16 +18,7 @@
 
 ## Architecture
 
-```text
-┌──────────────────────────────┐        HTTP + JSON        ┌──────────────────────────────┐
-│   E-Reader running KOReader  │ ◄──── LAN / Tailscale ──► │    bridge.py (Python stdlib) │
-│                              │                           │                              │
-│  t3code.koplugin/main.lua    │                           │  • t3 CLI (list/show/send)   │
-│  • Thread list (Menu)        │                           │  • statev2.sqlite (read-only)│
-│  • Reader (MuPDF HTML)       │                           │  • Markdown → e-ink HTML/CSS │
-│  • Compose (InputDialog)     │                           │  • Optional Bearer auth      │
-└──────────────────────────────┘                           └──────────────────────────────┘
-```
+![Architecture: KOReader communicates over HTTP and JSON with the Python bridge, which uses the T3 CLI and reads T3 state.](docs/architecture.svg)
 
 All Markdown-to-HTML conversion and live activity aggregation happen on the host in `bridge.py`, keeping the e-reader fast and light on RAM/CPU.
 

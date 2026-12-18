@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" role="img" aria-labelledby="title desc">
+  <title id="title">KOReader T3 architecture</title>
+  <desc id="desc">A KOReader plugin on an e-reader communicates over HTTP and JSON on a local network or Tailscale with a Python bridge on the T3 Code host. The bridge uses the T3 CLI and reads the T3 state database.</desc>
+  <rect width="1120" height="380" rx="18" fill="#f6f8fa"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="28" y="28" width="400" height="324" rx="14" fill="#fff" stroke="#d0d7de" stroke-width="2"/>
+    <rect x="692" y="28" width="400" height="324" rx="14" fill="#fff" stroke="#d0d7de" stroke-width="2"/>
+    <text x="54" y="69" font-size="21" font-weight="700" fill="#172b4d">E-reader · KOReader</text>
+    <text x="54" y="100" font-size="15" fill="#52657a">t3code.koplugin / main.lua</text>
+    <line x1="54" y1="119" x2="402" y2="119" stroke="#e5eaf0"/>
+    <g font-size="17" fill="#253858">
+      <text x="54" y="157">•  Thread list and project filters</text>
+      <text x="54" y="194">•  Markdown reader (MuPDF HTML)</text>
+      <text x="54" y="231">•  Full-screen reply and compose</text>
+      <text x="54" y="268">•  Activity and thread links</text>
+    </g>
+    <text x="718" y="69" font-size="21" font-weight="700" fill="#172b4d">T3 Code host · Python bridge</text>
+    <text x="718" y="100" font-size="15" fill="#52657a">bridge.py / Python standard library</text>
+    <line x1="718" y1="119" x2="1066" y2="119" stroke="#e5eaf0"/>
+    <g font-size="17" fill="#253858">
+      <text x="718" y="157">•  T3 CLI: list, show, start, send</text>
+      <text x="718" y="194">•  T3 SQLite state (read-only)</text>
+      <text x="718" y="231">•  Markdown to e-ink HTML / CSS</text>
+      <text x="718" y="268">•  Optional bearer token</text>
+    </g>
+    <text x="560" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="#253858">HTTP + JSON</text>
+    <line x1="455" y1="180" x2="665" y2="180" stroke="#406a9a" stroke-width="3"/>
+    <path d="M 455 180 l 10 -7 M 455 180 l 10 7 M 665 180 l -10 -7 M 665 180 l -10 7" fill="none" stroke="#406a9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="560" y="213" text-anchor="middle" font-size="15" fill="#52657a">LAN / Tailscale</text>
+  </g>
+</svg>

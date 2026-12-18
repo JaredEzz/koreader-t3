@@ -276,7 +276,7 @@ function T3Code:buildThreadMenuItems(threads)
         return items
     end
 
-    for _, t in ipairs(threads) do
+    for index, t in ipairs(threads) do
         local thread_ref = t
         table.insert(items, {
             text = self:formatThreadLabel(thread_ref),
@@ -479,7 +479,7 @@ function T3Code:pickProjectFilter()
             },
         },
     }
-    for _, p in ipairs(data.projects or {}) do
+    for index, p in ipairs(data.projects or {}) do
         local proj = p
         table.insert(buttons, {
             {
