@@ -1,0 +1,24 @@
+[Unit]
+Description=KOReader T3 Code REST Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Replace with your user and install path
+User=youruser
+WorkingDirectory=/path/to/koreader-t3
+Environment=KOREADER_T3_HOST=0.0.0.0
+Environment=KOREADER_T3_PORT=8198
+# Optional: set a shared secret token required via Authorization: Bearer <token>
+# Environment=KOREADER_T3_TOKEN=replace-with-a-random-token
+# Optional: override auto-detected paths
+# Environment=T3_BIN=/home/youruser/.local/bin/t3
+# Environment=T3_USERDATA=/home/youruser/.t3/userdata
+ExecStart=/usr/bin/python3 /path/to/koreader-t3/bridge.py
+Restart=on-failure
+RestartSec=3
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
